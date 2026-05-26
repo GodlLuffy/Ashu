@@ -12,7 +12,7 @@
       --font-body: 'Outfit', sans-serif;
       --font-title: 'Playfair Display', serif;
       --font-cursive: 'Great Vibes', cursive;
-      --font-handwritten: 'Zeyada', cursive;
+      --font-handwritten: 'Homemade Apple', cursive;
       --font-apple: 'Homemade Apple', cursive;
       --font-print: 'Short Stack', cursive;
       --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(253, 251, 246, 0.98) 100%);
@@ -588,7 +588,7 @@
     .letter-content {
       font-family: var(--font-handwritten);
       font-size: clamp(1.35rem, calc(var(--card-width) * 0.085), 2.1rem);
-      line-height: 1.15;
+      line-height: 1.45;
       color: var(--ink-blue);
       text-align: left;
       overflow-y: auto;
