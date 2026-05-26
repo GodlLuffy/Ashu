@@ -258,6 +258,8 @@
       margin-top: 10px;
       z-index: 15;
       pointer-events: none;
+      padding: 0 80px;
+      box-sizing: border-box;
     }
 
     .hero-brand-title {
@@ -1620,6 +1622,7 @@
     @media (max-width: 480px) {
       .hero-brand {
         margin-top: 5px;
+        padding: 0 60px;
       }
       .keepsake-deck-container {
         margin: 5px auto;
@@ -1636,6 +1639,7 @@
     @media (max-height: 667px) {
       .hero-brand {
         margin-top: 2px;
+        padding: 0 60px;
       }
       .keepsake-deck-container {
         margin: 2px auto;
