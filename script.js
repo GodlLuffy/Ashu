@@ -71,7 +71,9 @@
     }
 
     function triggerConfettiBurst(x, y, count = 100, isExplosion = true) {
-      for (let i = 0; i < count; i++) {
+      const isMobile = window.innerWidth <= 768;
+      const adjustedCount = isMobile ? Math.min(count, 35) : count;
+      for (let i = 0; i < adjustedCount; i++) {
         confettiParticles.push(new ConfettiParticle(x, y, isExplosion));
       }
       startConfettiLoop();
@@ -79,7 +81,9 @@
 
     function triggerScreenConfettiShower() {
       const w = confettiCanvas.width;
-      for (let i = 0; i < 120; i++) {
+      const isMobile = window.innerWidth <= 768;
+      const adjustedCount = isMobile ? 50 : 120;
+      for (let i = 0; i < adjustedCount; i++) {
         confettiParticles.push(new ConfettiParticle(Math.random() * w, -20, false));
       }
       startConfettiLoop();
@@ -365,6 +369,7 @@
         this.currentX = parseFloat(card.dataset.currentX) || 0;
         this.currentY = parseFloat(card.dataset.currentY) || 0;
         this.rotation = parseFloat(card.dataset.rotation) || 0;
+        this.ticking = false;
 
         this.init();
       }
@@ -477,31 +482,37 @@
         this.currentX = e.clientX - this.startX;
         this.currentY = e.clientY - this.startY;
 
-        // Calculate velocity (difference in positions)
         const dx = e.clientX - this.lastX;
         const dy = e.clientY - this.lastY;
         this.lastX = e.clientX;
         this.lastY = e.clientY;
 
-        // Apply a low-pass filter to smooth velocity
         this.vx = this.vx * 0.7 + dx * 0.3;
         this.vy = this.vy * 0.7 + dy * 0.3;
 
-        // Calculate tilt angles based on velocity (capped to prevent extreme rotation)
-        const maxTilt = 12;
-        const tiltX = Math.max(-maxTilt, Math.min(maxTilt, -this.vy * 0.6));
-        const tiltY = Math.max(-maxTilt, Math.min(maxTilt, this.vx * 0.6));
+        if (!this.ticking) {
+          requestAnimationFrame(() => {
+            if (!this.isDragging) {
+              this.ticking = false;
+              return;
+            }
+            const maxTilt = 12;
+            const tiltX = Math.max(-maxTilt, Math.min(maxTilt, -this.vy * 0.6));
+            const tiltY = Math.max(-maxTilt, Math.min(maxTilt, this.vx * 0.6));
 
-        // Apply visual transform including lift scale (1.06), original rotation, and 3D velocity tilt
-        this.card.style.transform = `translateX(${this.currentX}px) translateY(${this.currentY}px) scale(1.06) rotateZ(${this.rotation}deg) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
-
-        this.card.dataset.currentX = this.currentX;
-        this.card.dataset.currentY = this.currentY;
+            this.card.style.transform = `translateX(${this.currentX}px) translateY(${this.currentY}px) scale(1.06) rotateZ(${this.rotation}deg) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+            this.card.dataset.currentX = this.currentX;
+            this.card.dataset.currentY = this.currentY;
+            this.ticking = false;
+          });
+          this.ticking = true;
+        }
       }
 
       onPointerUp(e) {
         if (!this.isDragging) return;
         this.isDragging = false;
+        this.ticking = false;
         this.card.classList.remove('dragging');
         // Restore smooth glide cubic-bezier when let go
         this.card.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1.1)';
