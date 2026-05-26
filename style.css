@@ -1608,6 +1608,41 @@
         width: 150px;
         height: 150px;
       }
+
+      .app-container {
+        padding-top: max(5px, env(safe-area-inset-top));
+        padding-bottom: max(5px, env(safe-area-inset-bottom));
+        padding-left: max(10px, env(safe-area-inset-left));
+        padding-right: max(10px, env(safe-area-inset-right));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-brand {
+        margin-top: 5px;
+      }
+      .keepsake-deck-container {
+        margin: 5px auto;
+      }
+      .deck-controls {
+        margin-bottom: 5px;
+        gap: 6px;
+      }
+      .btn-control {
+        padding: 6px 14px;
+      }
+    }
+
+    @media (max-height: 667px) {
+      .hero-brand {
+        margin-top: 2px;
+      }
+      .keepsake-deck-container {
+        margin: 2px auto;
+      }
+      .deck-controls {
+        margin-bottom: 2px;
+      }
     }
 
     /* Constellation Card Styles */
