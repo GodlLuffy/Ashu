@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Happy Birthday Ansu! 🌸👑</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Homemade+Apple&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,700;1,900&family=Short+Stack&family=Zeyada&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Lined/Watercolored Notebook Layer overlay -->
+  <div class="paper-texture-overlay"></div>
+
+  <!-- Confetti Burst Canvas Overlay -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Container for Antigravity Floating Emojis -->
+  <div id="emoji-container"></div>
+
+  <!-- Immersive Surprise Landing Screen (Notebook Cover) -->
+  <div id="surprise-cover" class="surprise-cover">
+    <div class="gift-box-container" id="cover-trigger">
+      <div class="gift-aura"></div>
+      <span class="gift-emoji">🎁</span>
+    </div>
+    <h2 class="cover-title">A Magical Surprise Awaits You, Ansu... 🌸✨</h2>
+    <p class="cover-subtitle">✨ Tap the Gift Box to Open ✨</p>
+  </div>
+
+  <div class="app-container">
+
+    <!-- Compact Floating Music Controller -->
+    <div class="floating-music-panel">
+      <div class="audio-visualizer" id="audio-visualizer">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+      <button id="play-pause-btn" class="music-bubble-btn" aria-label="Toggle Birthday Music">
+        <span id="music-icon" class="music-note">🎶</span>
+      </button>
+      <div class="music-bubble-menu">
+        <span class="music-bubble-title" id="music-title-text">🎵 Song: Tum Ho Toh</span>
+        <select id="audio-source" class="music-bubble-select" title="Select Audio Mode" style="display: none;">
+          <option value="song" selected>🎵 Play Actual Song</option>
+          <option value="synth">✨ Magical Synth (Tum Ho Toh)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Compact Royal Header -->
+    <div class="hero-brand">
+      <div class="hero-brand-title">Happy Birthday Ansu 👑</div>
+    </div>
+
+    <!-- Central stacked keepsakes deck (10 Cards Stack!) -->
+    <div class="keepsake-deck-container" id="deck-arena">
+
+      <!-- Card 1: Intro / Guide Card -->
+      <div class="draggable-card" id="card-intro">
+        <div class="draggable-card-inner">
+          <div class="draggable-card-front intro-face">
+            <span class="intro-emoji">🌸✨</span>
+            <h3 class="intro-title">Welcome Ansu</h3>
+            <p class="intro-text">This stacked keepsakes deck is filled with gorgeous memories and letters crafted just
+              for you!</p>
+            <div class="intro-action-hint">
+              <div class="action-item"><span>👇</span> <span><b>Drag</b> cards around to scatter/move</span></div>
+              <div class="action-item"><span>🔄</span> <span><b>Tap the icon</b> or <b>double-tap</b> to flip</span>
+              </div>
+              <div class="action-item"><span>🎶</span> <span>Make sure your sound is enabled!</span></div>
+            </div>
+            <div class="intro-footer">Anup</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Photo Keepsake 1 (Beautiful Queen) -->
+      <div class="draggable-card" id="card-keepsake-1">
+        <div class="draggable-card-inner">
+          <!-- Front (Polaroid Portrait) -->
+          <div class="draggable-card-front">
+            <button class="card-flip-btn" title="Flip Card 🔄">🔄</button>
+            <div class="polaroid-img-container">
+              <div class="polaroid-overlay-badge">Portrait 1</div>
+              <img class="polaroid-img" src="photo_1.png" alt="Queen Ansu Portrait 1">
+            </div>
+            <div class="polaroid-caption">First Gift 🎁</div>
+          </div>
+          <!-- Back (Love Letter) -->
+          <div class="draggable-card-back">
+            <button class="card-flip-back-btn"><span>◀</span> Back</button>
+            <h3 class="letter-title">💌 Jhumka 💌</h3>
+            <div class="letter-content">
+              <p>Dearest Ansu,</p>
+              <p>This photo brings back the sweet, magical memory of when I gave you a Jhumka for the first time. Seeing you wear it was such a wonderful moment! 💖✨</p>
+              <p>You looked absolutely stunning, our beautiful Queen. Never forget how incredibly special you are. Your heart is even more beautiful than your radiant smile, and you light up every single room you step into. 👑🌸</p>
+              <p>Keep your spirit free like a butterfly, spreading your beautiful wings and soaring high. Have the absolute courage to chase your wildest, most spectacular dreams, knowing you have the strength to achieve them all. 🦋👑</p>
+              <p>May today be only the beginning of your most magical, golden era. Happy Birthday, Ansu! 🎂✨🌷</p>
+            </div>
+            <div class="letter-signature">With endless smiles & sparkles, <br>Anup ✨💖</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Photo Keepsake 2 (Stunning Radiant Smile) -->
+      <div class="draggable-card" id="card-keepsake-2">
+        <div class="draggable-card-inner">
+          <!-- Front (Polaroid Portrait) -->
+          <div class="draggable-card-front">
+            <button class="card-flip-btn" title="Flip Card 🔄">🔄</button>
+            <div class="polaroid-img-container">
+              <div class="polaroid-overlay-badge">Portrait 2</div>
+              <img class="polaroid-img" src="photo_2.jpg" alt="Queen Ansu Portrait 2">
+            </div>
+            <div class="polaroid-caption">Radiant Smile ✨</div>
+          </div>
+          <!-- Back (Love Letter) -->
+          <div class="draggable-card-back">
+            <button class="card-flip-back-btn"><span>◀</span> Back</button>
+            <h3 class="letter-title">💌 Stunning Radiant Smile 💌</h3>
+            <div class="letter-content">
+              <p>Dearest Ansu,</p>
+              <p>Your smile is like a sudden burst of sunshine on a cloudy day. It has this incredible power to chase
+                away every shadow and fill the world with instant warmth and pure happiness. 🌟💛</p>
+              <p>On your special birthday, my only wish is to see that beautiful smile shine brighter and brighter every
+                single day. Never let anything dim your radiant light! Keep smiling, keep shining, and keep spreading
+                your incredible joy everywhere you go. 🌺✨</p>
+              <p>Wishing you a lifetime of daily magic—filled with sudden laughter, perfect moments, and unshakeable
+                peace that makes your beautiful soul dance! Let your light shine brighter than all the stars! 🌟💖</p>
+              <p>Happy Birthday to the best bestie in the world! 🎂💖</p>
+            </div>
+            <div class="letter-signature">Your best friend forever, <br>Anup ✨💖</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Photo Keepsake 3 (Enchanting Empress) -->
+      <div class="draggable-card" id="card-keepsake-3">
+        <div class="draggable-card-inner">
+          <!-- Front (Polaroid Portrait) -->
+          <div class="draggable-card-front">
+            <button class="card-flip-btn" title="Flip Card 🔄">🔄</button>
+            <div class="polaroid-img-container">
+              <div class="polaroid-overlay-badge">Portrait 3</div>
+              <img class="polaroid-img" src="photo_3.png" alt="Queen Ansu Portrait 3">
+            </div>
+            <div class="polaroid-caption">First Meeting 🌟</div>
+          </div>
+          <!-- Back (Bestie Letter) -->
+          <div class="draggable-card-back">
+            <button class="card-flip-back-btn"><span>◀</span> Back</button>
+            <h3 class="letter-title">💌 When We First Met 💌</h3>
+            <div class="letter-content">
+              <p>Dearest Ansu,</p>
+              <p>This photo takes me straight back to the first time we met at that cousin's wedding. From that day on, I knew we were going to be amazing friends! 🌟✨</p>
+              <p>There was a unique, breathtaking magic about you—an effortless, royal elegance in the way you carried yourself and the gorgeous energy you brought to the celebration. 👑💫</p>
+              <p>May this new year of your life bring you a canvas of spectacular adventures, magical friendships, and wonderful moments that make your beautiful soul dance with delight. Keep shining, because you are absolute stardust! 🌟🌷</p>
+              <p>Happy Birthday, Ansu! 🎂✨🌷</p>
+            </div>
+            <div class="letter-signature">Your partner-in-crime, <br>Anup ✨💖</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: Photo Keepsake 4 (Her Voice Memo) -->
+      <div class="draggable-card" id="card-voice">
+        <div class="draggable-card-inner">
+          <!-- Front (Polaroid Portrait / Video Player) -->
+          <div class="draggable-card-front">
+            <button class="card-flip-btn" title="Flip Card 🔄">🔄</button>
+            <div class="polaroid-img-container" style="background: #08091a; position: relative;">
+              <video id="voice-video" class="polaroid-img" style="width: 100%; height: 100%; object-fit: contain;" poster="voice_cover.png" playsinline>
+                <source src="ashu.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <div id="video-play-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; background: rgba(0,0,0,0.3); transition: all 0.3s ease; cursor: pointer; z-index: 5;">
+                <span id="video-play-icon" style="font-size: 3rem; color: #fff; filter: drop-shadow(0 0 10px rgba(0,0,0,0.5)); transition: transform 0.2s ease;">▶️</span>
+              </div>
+            </div>
+            <div class="polaroid-caption">Her Voice 🎙️</div>
+          </div>
+          <!-- Back (Bestie Letter) -->
+          <div class="draggable-card-back">
+            <button class="card-flip-back-btn"><span>◀</span> Back</button>
+            <h3 class="letter-title">💌 Your Voice 💌</h3>
+            <div class="letter-content">
+              <p>Dearest Ansu,</p>
+              <p>Your laughter and voice always bring absolute joy and positive energy! 🎙️💖</p>
+              <p>This little recording is a beautiful reminder of our amazing friendship. 🌸✨</p>
+              <p>Flip the card back to the front, tap the video, and listen to her voice! 📹💕</p>
+            </div>
+            <div class="letter-signature">Always here for you, <br>Anup ✨💖</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5: Countdown Card -->
+      <div class="draggable-card" id="card-countdown">
+        <div class="draggable-card-inner">
+          <div class="draggable-card-front countdown-face">
+            <h3 class="countdown-card-title">⏳ Royal Countdown</h3>
+            <p class="countdown-card-subtitle">Counting down to your next golden era...</p>
+            <div class="card-countdown-timer">
+              <div class="card-timer-block">
+                <span id="card-days">00</span>
+                <label>Days</label>
+              </div>
+              <div class="card-timer-block">
+                <span id="card-hours">00</span>
+                <label>Hrs</label>
+              </div>
+              <div class="card-timer-block">
+                <span id="card-minutes">00</span>
+                <label>Mins</label>
+              </div>
+              <div class="card-timer-block">
+                <span id="card-seconds">00</span>
+                <label>Secs</label>
+              </div>
+            </div>
+            <div class="countdown-card-decor">✨👑✨</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6: Interactive Blowout Cake Card -->
+      <div class="draggable-card" id="card-cake">
+        <div class="draggable-card-inner">
+          <div class="draggable-card-front cake-face">
+            <h3 class="cake-card-title">🎂 Make a Wish!</h3>
+            <div class="card-cake-pedestal" id="card-cake-trigger" title="Blow out the candle!">
+              <div class="cake-container" id="cake-container">
+                <!-- Interactive Knife -->
+                <div class="cake-knife" id="cake-knife">🔪</div>
+                <!-- Cut Slice Wedge -->
+                <div class="cake-slice-wedge" id="cake-slice-wedge"></div>
+                
+                <div class="cake-candle" id="cake-candle">
+                  <div class="candle-flame" id="candle-flame"></div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-body"></div>
+                </div>
+                <div class="cake-tier tier-top">
+                  <div class="tier-top-cut-line"></div>
+                  <div class="frosting-drops">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="cake-tier tier-bottom">
+                  <div class="frosting-drops">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="cake-plate"></div>
+              </div>
+            </div>
+            <p class="cake-card-hint" id="cake-card-hint">✨ Blow candles by tapping the cake! ✨</p>
+            <div class="card-wish-banner" id="card-wish-display">
+              Happy Birthday Ansu! May your secret wishes come true! 🌟💖
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7: 10 Things I Love About You -->
+      <div class="draggable-card" id="card-things-love">
+        <div class="draggable-card-inner">
+          <div class="draggable-card-front intro-face">
+            <span class="intro-emoji">📝❤️</span>
+            <h3 class="intro-title" style="font-family: var(--font-print); color: var(--ink-red);">10 Things About You
+            </h3>
+            <p class="intro-text" style="font-family: var(--font-body); color: var(--text-muted); font-size: 0.85rem;">
+              Some sweet secrets and little reasons why you are the most special person in my universe...</p>
+            <div class="intro-footer" style="font-family: var(--font-cursive); color: var(--ink-red); font-size: 2rem;">
+              Read it carefully! 🌸</div>
+            <button class="card-flip-btn" title="Flip Card 🔄">🔄</button>
+          </div>
+          <div class="draggable-card-back">
+            <button class="card-flip-back-btn"><span>◀</span> Back</button>
+            <h3 class="letter-title">💌 10 Reasons You're the Best Bestie 💌</h3>
+            <div class="letter-content">
+              <p>1. Your heart is unbelievably <span class="letter-highlight" style="color: var(--ink-red);">kind &
+                  pure</span>.</p>
+              <p>2. The gorgeous way your eyes light up.</p>
+              <p>3. Your laughter brings instant positive vibes. 🎵</p>
+              <p>4. You make every day brighter and more fun.</p>
+              <p>5. How you always stand by your friends! 💪</p>
+              <p>6. Your graceful, royal style. 👑</p>
+              <p>7. The way you inspire everyone around you.</p>
+              <p>8. You are the most supportive friend in the cosmos. 🌌</p>
+              <p>9. Your amazing, energetic presence.</p>
+              <p>10. You're simply <span class="letter-highlight"
+                  style="color: var(--ink-red);">one-in-a-million</span>!</p>
+            </div>
+            <div class="letter-signature">Best friends forever, Ansu! 👑</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 8: Interactive Bouquet of Flowers -->
+      <div class="draggable-card" id="card-flowers">
+        <div class="draggable-card-inner">
+          <div class="draggable-card-front cake-face">
+            <h3 class="cake-card-title" style="font-family: var(--font-print); color: var(--ink-red);">💐 For My Queen
+            </h3>
+            <div class="card-cake-pedestal" id="card-flower-trigger" title="Tap to send flowers!"
+              style="border-color: rgba(255, 126, 185, 0.4); box-shadow: 0 0 20px rgba(255, 126, 185, 0.15);">
+              <span class="card-cake-emoji" id="card-flower-emoji" style="font-size: 5rem;">💐</span>
+            </div>
+            <p class="cake-card-hint" style="color: var(--text-muted); font-size: 0.8rem;">✨ Tap the bouquet to send
+              endless magic! ✨</p>
+            <button class="card-flip-btn" title="Flip Card 🔄">🔄</button>
+          </div>
+          <div class="draggable-card-back">
+            <button class="card-flip-back-btn"><span>◀</span> Back</button>
+            <h3 class="letter-title">🌹 Floral Magic 🌹</h3>
+            <div class="letter-content">
+              <p>Dearest Ansu,</p>
+              <p>I wanted to give you the most beautiful flowers in the universe to match your grace... 🌸🌷🌼</p>
+              <p>But then I realized, even a million roses cannot compare to the radiant beauty of your kind soul and
+                lovely presence. May your life be forever filled with sweet fragrances, bright blossoms, and beautiful
+                moments! 🌺✨</p>
+            </div>
+            <div class="letter-signature">With joy & blossoms, <br>Anup ✨💖</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 9: Retro Cassette Playlist Card -->
+      <div class="draggable-card" id="card-playlist">
+        <div class="draggable-card-inner">
+          <div class="draggable-card-front cake-face">
+            <h3 class="cake-card-title" style="font-family: var(--font-print); color: var(--ink-red);">🎵 Our Retro Tape
+            </h3>
+            <div
+              style="width: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 1px solid rgba(0,0,100,0.08); margin: 15px 0;">
+              <iframe src="https://open.spotify.com/embed/track/6G8vN5EUtcDxOXOXadF6kp?utm_source=generator&theme=0"
+                width="100%" height="80" frameBorder="0" allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy" scrolling="no" style="border: none; overflow: hidden; display: block;"></iframe>
+            </div>
+            <p class="cake-card-hint" style="color: var(--text-muted); font-size: 0.8rem;">✨ Tap to play her favorite
+              song from Spotify! ✨</p>
+            <button class="card-flip-btn" title="Flip Card 🔄">🔄</button>
+          </div>
+          <div class="draggable-card-back">
+            <button class="card-flip-back-btn"><span>◀</span> Back</button>
+            <h3 class="letter-title">📼 The Cassette Note 📼</h3>
+            <div class="letter-content">
+              <p>Ansu,</p>
+              <p>Music connects friends like nothing else. Every time this sweet melody plays, it reminds me of the great times we share. You have the best taste in music! 💖🎵</p>
+              <p>Flip back to the front, tap the player, and let her favorite song wash over you! 📼✨</p>
+            </div>
+            <div class="letter-signature">Rock on, bestie! <br>Anup ✨💖</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 10: Interactive Star Constellation Card -->
+      <div class="draggable-card" id="card-constellation">
+        <div class="draggable-card-inner">
+          <div class="draggable-card-front constellation-face" style="padding: 12px; background: #0f1026; display: flex; flex-direction: column; justify-content: space-between; border: 3.5px solid rgba(255,255,255,0.9); box-shadow: 0 10px 30px rgba(0,0,0,0.4); position: absolute; width: 100%; height: 100%;">
+            <h3 class="constellation-title" style="font-family: var(--font-print); color: #fff; text-align: center; margin-top: 4px; text-shadow: 0 0 10px rgba(255,255,255,0.5);">🌌 Connect Her Star</h3>
+            
+            <div class="sky-container" id="sky-container" style="position: relative; width: 100%; height: 62%; background: radial-gradient(circle at center, #1b1c3d 0%, #08091a 100%); border-radius: 12px; overflow: hidden; border: 1.5px solid rgba(255,255,255,0.15);">
+              <svg id="sky-svg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;">
+                <path id="constellation-path" d="" fill="none" stroke="rgba(255, 183, 3, 0.7)" stroke-width="2.5" stroke-dasharray="1 1" filter="drop-shadow(0 0 5px rgba(255, 183, 3, 0.8))" />
+                <path id="constellation-drawn-path" d="" fill="none" stroke="rgba(255, 20, 147, 0.85)" stroke-width="3" filter="drop-shadow(0 0 8px rgba(255, 20, 147, 0.9))" style="transition: stroke-dashoffset 0.4s ease;" />
+              </svg>
+              <div id="sky-message" style="position: absolute; width: 100%; top: 50%; transform: translateY(-50%); text-align: center; color: #fff; font-family: var(--font-cursive); font-size: 2.1rem; text-shadow: 0 0 15px rgba(255,182,193,0.85); opacity: 0; pointer-events: none; transition: opacity 1.5s ease; z-index: 5; line-height: 1.1;">You are a superstar, Ansu! 🌌💖</div>
+            </div>
+
+            <p class="constellation-hint" id="constellation-hint" style="color: rgba(255,255,255,0.7); font-size: 0.72rem; text-align: center; font-family: var(--font-body); margin-bottom: 2px;">✨ Tap the stars in order to draw her initial "A" ✨</p>
+            <button class="card-flip-btn" title="Flip Card 🔄" style="border-color: #fff; color: #fff; background: rgba(255,255,255,0.1);">🔄</button>
+          </div>
+          <div class="draggable-card-back">
+            <button class="card-flip-back-btn"><span>◀</span> Back</button>
+            <h3 class="letter-title" style="color: var(--ink-red);">💌 Written in the Stars 💌</h3>
+            <div class="letter-content">
+              <p>Dearest Ansu,</p>
+              <p>They say that everything happens for a reason, and that some bonds are written in the stars. 🌌💫</p>
+              <p>Tapping those stars to form your initial "A" is a reminder of our stellar friendship. You bring so much bright energy into my life! 🌟✨</p>
+              <p>May your path ahead always be illuminated by the brightest cosmic lights, and may your dreams shine as brilliantly as the night sky. 💖🌷</p>
+            </div>
+            <div class="letter-signature">Your bestie in the cosmos, <br>Anup ✨💖</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 11: Signature / Greeting Card -->
+      <div class="draggable-card" id="card-signature">
+        <div class="draggable-card-inner">
+          <div class="draggable-card-front final-face">
+            <span class="final-heart">💖</span>
+            <h3 class="final-title">Forever & Always</h3>
+            <p class="final-desc">To an incredible best friend. May your year be stacked with sparkles, endless
+              success, and laughter! 💫🌸</p>
+            <div class="final-signature">
+              Ansu
+            </div>
+            <div class="final-decor">🌸✨🌷</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Floating bottom deck action bar -->
+    <div class="deck-controls">
+      <button class="btn-control btn-celebrate-deck" id="deck-celebrate-btn">🎉 Celebrate Now!</button>
+      <button class="btn-control" id="deck-reset-btn">🔄 Reset Stack</button>
+    </div>
+
+
+
+  </div>
+
+  <!-- Backup Audio Element -->
+  <audio id="birthday-audio" loop preload="auto">
+    <source src="tum_ho_toh.webm" type="audio/webm">
+    <source src="tum_ho_toh.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
