@@ -5,7 +5,7 @@
     // Automatically redirect to the birthday page on or after May 29, 2026, at 11:00 PM local time
     (function() {
       const now = new Date();
-      const releaseDate = new Date("2026-05-29T23:20:00");
+      const releaseDate = new Date("2026-05-29T23:59:00");
       if (now >= releaseDate) {
         window.location.replace("birthday.html");
       }
@@ -154,6 +154,39 @@
       text-transform: uppercase;
       letter-spacing: 1px;
     }
+
+    .unlock-container {
+      margin: 20px 0;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+    }
+
+    .unlock-title {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .countdown-display {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-gold) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-family: monospace;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .unlock-time {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
   </style>
 </head>
 <body>
@@ -164,8 +197,44 @@
     <span class="icon-lock">🔒</span>
     <h1 class="title">Site Offline</h1>
     <p class="message">This website is currently offline. Thank you for visiting!</p>
+    
+    <div class="unlock-container">
+      <div class="unlock-title">Unlocks In</div>
+      <div class="countdown-display" id="countdown">00d 00h 00m 00s</div>
+      <div class="unlock-time">May 29 at 11:59 PM</div>
+    </div>
+
     <span class="badge-closed">Site Closed</span>
   </div>
 
+  <script>
+    const releaseDate = new Date("2026-05-29T23:59:00").getTime();
+    
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = releaseDate - now;
+      
+      if (distance <= 0) {
+        document.getElementById("countdown").innerText = "00d 00h 00m 00s";
+        window.location.replace("birthday.html");
+        return;
+      }
+      
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      
+      const d = String(days).padStart(2, '0');
+      const h = String(hours).padStart(2, '0');
+      const m = String(minutes).padStart(2, '0');
+      const s = String(seconds).padStart(2, '0');
+      
+      document.getElementById("countdown").innerText = `${d}d ${h}h ${m}m ${s}s`;
+    }
+    
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
 </body>
 </html>
