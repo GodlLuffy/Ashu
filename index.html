@@ -2,8 +2,14 @@
 <html lang="en">
 <head>
   <script>
-    // Redirect directly to birthday.html immediately
-    window.location.replace("birthday.html");
+    // Automatically redirect to the birthday page on or after May 29, 2026, at 11:59 PM local time
+    (function() {
+      const now = new Date();
+      const releaseDate = new Date("2026-05-29T23:59:00");
+      if (now >= releaseDate) {
+        window.location.replace("birthday.html");
+      }
+    })();
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
