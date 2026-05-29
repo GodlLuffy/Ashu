@@ -1048,31 +1048,3 @@
         }
       });
     }
-
-    /* ==========================================
-       13. POLAROID IMAGE SLIDER/SWITCHER
-       ========================================== */
-    const jhumkaSlider = document.getElementById("jhumka-slider");
-    if (jhumkaSlider) {
-      jhumkaSlider.addEventListener("click", function(e) {
-        e.stopPropagation(); // Prevent card flip on slider tap
-        
-        const photos = jhumkaSlider.querySelectorAll(".slide-photo");
-        let activeIndex = -1;
-        photos.forEach((photo, idx) => {
-          if (photo.classList.contains("active")) {
-            activeIndex = idx;
-          }
-        });
-        
-        if (activeIndex !== -1) {
-          photos[activeIndex].classList.remove("active");
-          const nextIndex = (activeIndex + 1) % photos.length;
-          photos[nextIndex].classList.add("active");
-          
-          // Play quick subtle chime tone on photo swap
-          initAudioContext();
-          playSynthBell(659.25, 0.15); // soft E5 note
-        }
-      });
-    }
