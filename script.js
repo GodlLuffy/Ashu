@@ -707,7 +707,7 @@
           triggerFloatingEmojisBurst(10);
 
           if (wishDisplay) {
-            wishDisplay.innerText = "Yay! Cake cut! Here is a sweet slice of cake for you, Ansu! 🍰🎂💖";
+            wishDisplay.innerText = "Yay! Cake cut! Here is a sweet slice of cake for you, Ashu! 🍰🎂💖";
             wishDisplay.classList.add('active');
             setTimeout(() => {
               wishDisplay.classList.remove('active');
@@ -715,7 +715,7 @@
           }
 
           if (cakeCardHint) {
-            cakeCardHint.innerText = "✨ Mmm, delicious! Happy Birthday Ansu! ✨";
+            cakeCardHint.innerText = "✨ Mmm, delicious! Happy Birthday Ashu! ✨";
             cakeCardHint.style.color = "#ff7eb9";
             cakeCardHint.style.fontWeight = "bold";
           }
