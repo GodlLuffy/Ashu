@@ -2,16 +2,16 @@
 <html lang="en">
 
 <head>
-  <script>
+  <!-- <script>
     // Block access to this birthday page until May 29, 2026, at 11:20 PM local time
     (function() {
       const now = new Date();
-      const releaseDate = new Date("2026-05-29T23:59:00");
+      const releaseDate = new Date("2026-05-29T10:59:00");
       if (now < releaseDate) {
         window.location.replace("index.html");
       }
     })();
-  </script>
+  </script> -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Happy Birthday Ansu! 🌸👑</title>
@@ -103,9 +103,11 @@
           <!-- Front (Polaroid Portrait) -->
           <div class="draggable-card-front">
             <button class="card-flip-btn" title="Flip Card 🔄">🔄</button>
-            <div class="polaroid-img-container">
-              <div class="polaroid-overlay-badge">Portrait 1</div>
-              <img class="polaroid-img" src="photo_1.png" alt="Queen Ansu Portrait 1">
+            <div class="polaroid-img-container polaroid-slider" id="jhumka-slider" title="Tap photo to swap!">
+              <div class="polaroid-overlay-badge">First Gift 📸</div>
+              <img class="polaroid-img slide-photo active" src="jhumka_gift.jpeg" alt="Jhumka & Hair Ring Gift">
+              <img class="polaroid-img slide-photo" src="jhumka_wear.jpeg" alt="Ansu wearing Jhumka">
+              <div class="polaroid-badge-bottom">Tap to Swap 🔄</div>
             </div>
             <div class="polaroid-caption">First Gift 🎁</div>
           </div>
