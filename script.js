@@ -204,8 +204,19 @@
     ];
 
     function initAudioContext() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (err) {
+        console.warn("AudioContext failed to initialize:", err);
+      }
     }
 
     function playSynthBell(frequency, duration) {
@@ -1025,19 +1036,31 @@
     }
 
     const coverTrigger = document.getElementById('cover-trigger');
-
     if (coverTrigger) {
-      coverTrigger.addEventListener('click', (e) => {
-        e.stopPropagation();
+      let isOpened = false;
+      const handleOpenSurprise = (e) => {
+        if (isOpened) return;
+        isOpened = true;
 
-        initAudioContext();
-        playSynthChimeTone();
+        e.stopPropagation();
+        if (e.cancelable) e.preventDefault();
+
+        try {
+          initAudioContext();
+          playSynthChimeTone();
+        } catch (err) {
+          console.warn("Audio failed to initialize:", err);
+        }
 
         const rect = coverTrigger.getBoundingClientRect();
         triggerConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 200, true);
 
         setTimeout(() => {
-          performMegaCelebration();
+          try {
+            performMegaCelebration();
+          } catch (err) {
+            console.warn("Mega celebration failed:", err);
+          }
         }, 300);
 
         if (surpriseCover) {
@@ -1046,5 +1069,8 @@
             surpriseCover.remove();
           }, 1200);
         }
-      });
+      };
+
+      coverTrigger.addEventListener('click', handleOpenSurprise);
+      coverTrigger.addEventListener('touchstart', handleOpenSurprise, { passive: false });
     }
